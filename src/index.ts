@@ -108,7 +108,9 @@ export function proteinRangeToGenome(
   { partialCodon }: NumberingOptions = {},
 ) {
   const { cds, strand, lead } = codingParts(feature, partialCodon)
-  const from = Math.max(0, proteinStart * 3 + lead)
+  // clamp the protein position first, so a negative start cannot reach back
+  // into a dropped partial codon
+  const from = Math.max(0, Math.max(0, proteinStart) * 3 + lead)
   const to = proteinEnd * 3 + lead
   const ranges: [number, number][] = []
   let offset = 0

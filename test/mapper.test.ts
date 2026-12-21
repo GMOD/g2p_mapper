@@ -866,3 +866,45 @@ test('proteinRangeToGenome counts the partial first codon like the maps', () => 
     )
   }
 })
+
+test('proteinRangeToGenome covers the same bases as p2gCodon', () => {
+  // every layout of up to three CDS parts of length 0-4 with 1-base introns,
+  // each phase, strand and numbering, and every range from -2 to past the end
+  const lengths = [0, 1, 2, 3, 4]
+  const layouts = lengths.flatMap(a =>
+    lengths.flatMap(b => [[a], [a, b], ...lengths.map(c => [a, b, c])]),
+  )
+  for (const layout of layouts) {
+    for (const phase of [0, 1, 2]) {
+      for (const strand of [1, -1]) {
+        let pos = 0
+        const subfeatures = layout.map(length => {
+          const part = { refName: 'c', start: pos, end: pos + length }
+          pos += length + 1
+          return { ...part, type: 'CDS', phase }
+        })
+        const t = { refName: 'c', start: 0, end: pos, strand, subfeatures }
+        for (const partialCodon of ['counted', 'dropped'] as const) {
+          const { p2gCodon } = genomeToTranscriptSeqMapping(t, { partialCodon })
+          for (let from = -2; from < 6; from++) {
+            for (let to = from; to < 7; to++) {
+              const want: number[] = []
+              for (let p = from; p < to; p++) {
+                want.push(...(p2gCodon[p] ?? []))
+              }
+              const got = proteinRangeToGenome(t, from, to, {
+                partialCodon,
+              }).flatMap(([s, e]) =>
+                Array.from({ length: e - s }, (_, i) => s + i),
+              )
+              expect(
+                got,
+                JSON.stringify({ t, partialCodon, from, to }),
+              ).toEqual(want.sort((a, b) => a - b))
+            }
+          }
+        }
+      }
+    }
+  }
+})
