@@ -1,3 +1,27 @@
+## [2.3.2](https://github.com/GMOD/g2p_mapper/compare/v2.3.1...v2.3.2) (2026-12-21)
+
+### Bug Fixes
+
+- ProteinRangeToGenome no longer returns a dropped partial codon for a negative start ([dbf0dcd](https://github.com/GMOD/g2p_mapper/commit/dbf0dcdecc850dfb381fe1456190093971426572))
+- Type the returned strand as 1 | -1, as docs/api.md says ([8ad128a](https://github.com/GMOD/g2p_mapper/commit/8ad128aa6cebdf41aea08c52a74fe8f21767251d))
+
+### Chores
+
+- Drop persisted checkout credentials and the publish job's cache ([2cfaa34](https://github.com/GMOD/g2p_mapper/commit/2cfaa343a8f49fa13219b80422e765b1abcb522c))
+
+### Documentation
+
+- Draw each CDS base with its protein position ([4df5c92](https://github.com/GMOD/g2p_mapper/commit/4df5c926b083651b994d7dd7b538ab3096d18ff5))
+- Give the codon figure dark colours; drop the graphviz flowchart ([89ccc38](https://github.com/GMOD/g2p_mapper/commit/89ccc3891e20cf090e9d4460b4f639327cebecb1))
+- Plain black-and-white codon figure; name p2s_mapper in the intro and See also ([b202c71](https://github.com/GMOD/g2p_mapper/commit/b202c716b8d2f36008b0f8f09ac3cc8f6104ed42))
+- Link domains2genome, interproscan2genome's new name ([6133087](https://github.com/GMOD/g2p_mapper/commit/6133087ba7c0290e97edea06b01f7fe42a6bbb9f))
+- Domains2genome lives under GMOD now ([7a27734](https://github.com/GMOD/g2p_mapper/commit/7a27734c733cd42aa355964e3cd59f341f44b8c2))
+
+### Other Changes
+
+- Reflow README.md for prettier ([eff9c13](https://github.com/GMOD/g2p_mapper/commit/eff9c13145c781e26ea2598106986ad9df2f51b2))
+- Bump deps, drop unused dev deps and stale ignores ([6b95f51](https://github.com/GMOD/g2p_mapper/commit/6b95f516b697fc3fe7ff701df3b00610d13e9608))
+
 ## [2.3.1](https://github.com/GMOD/g2p_mapper/compare/v2.3.0...v2.3.1) (2026-10-22)
 
 ### Other Changes
