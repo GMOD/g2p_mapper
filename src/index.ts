@@ -37,6 +37,8 @@ function codingParts(feature: Feat, partialCodon: PartialCodon = 'counted') {
   if (strand !== -1 && strand !== 1) {
     throw new Error(`Invalid strand value: ${strand}. Expected 1 or -1.`)
   }
+  // annotated so the returned objects keep `1 | -1` rather than widen to number
+  const knownStrand: 1 | -1 = strand
   if (!refName) {
     throw new Error('refName is required')
   }
@@ -52,11 +54,11 @@ function codingParts(feature: Feat, partialCodon: PartialCodon = 'counted') {
     }
   }
   const cds = [...uniqueCds.values()].sort(
-    (a, b) => strand * (a.start - b.start),
+    (a, b) => knownStrand * (a.start - b.start),
   )
   const phase = cds[0]?.phase ?? 0
   const lead = phase > 0 && partialCodon === 'counted' ? phase - 3 : phase
-  return { cds, strand, refName, lead }
+  return { cds, strand: knownStrand, refName, lead }
 }
 
 export function genomeToTranscriptSeqMapping(
